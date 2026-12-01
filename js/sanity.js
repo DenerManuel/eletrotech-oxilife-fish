@@ -88,6 +88,13 @@ function isSafeHttpUrl(url) {
   }
 }
 
+function isSafeGalleryUrl(url) {
+  if (typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  if (/^assets\/[a-z0-9/_-]+\.(webp|jpe?g|png)$/i.test(trimmed)) return true;
+  return isSafeHttpUrl(trimmed);
+}
+
 /* Helper compartilhado para buscar dados do Sanity e renderizar no container */
 async function mountSanitySection(listName, groqQuery, renderFn, { translatable = true, onRendered, hasData } = {}) {
   const container = document.querySelector(`[data-sanity-list="${listName}"]`);
@@ -153,9 +160,9 @@ function initProductGalleryModal() {
 
     gridEl.innerHTML = '';
     urls.forEach((rawUrl, index) => {
-      if (!isSafeHttpUrl(rawUrl)) return;
+      if (!isSafeGalleryUrl(rawUrl)) return;
       const img = document.createElement('img');
-      img.src = `${rawUrl}?w=900&q=80&auto=format`;
+      img.src = isSafeHttpUrl(rawUrl) ? `${rawUrl}?w=900&q=80&auto=format` : rawUrl;
       img.alt = `${productTitle} - ${index + 1}`;
       img.className = 'gallery-modal__img';
       img.loading = 'lazy';

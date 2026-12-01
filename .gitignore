@@ -1,0 +1,17 @@
+# Pastas locais de agentes e contexto do projeto
+.agents/
+contexto/
+
+# Arquivos auxiliares e temporários do Sanity Studio não necessários no repositório
+studio/node_modules/
+studio/.sanity/
+studio/dist/
+studio/scripts/
+studio/README.md
+studio/eslint.config.mjs
+studio/static/
+
+# Arquivos do sistema e logs
+.DS_Store
+Thumbs.db
+*.log
